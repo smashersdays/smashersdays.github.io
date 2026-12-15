@@ -181,7 +181,7 @@ use.onclick=()=>{
 };
 function open(){
   if(busy||!door||soldOut)return;busy=true;
-  const d=door,first=!d.classList.contains('open');d.classList.add('open');
+  const d=door,first=!d.dataset.seen;d.dataset.seen=1;d.classList.add('open');
   setTimeout(()=>{
     const r=d.getBoundingClientRect();
     sheet.style.setProperty('--x',r.left+r.width/2+'px');sheet.style.setProperty('--y',r.top+r.height/2+'px');
@@ -199,7 +199,7 @@ if(!PREVIEW){
   let auto=()=>{if(LINK&&LINK==T&&!soldOut)setTimeout(open,900)};
   fetch(location.href,{method:'HEAD',cache:'no-store'}).then(r=>{const h=r.headers.get('date');if(h){const d=dayOf(new Date(h));if(d!=T){T=d;build()}}}).catch(()=>{}).finally(auto);
 }
-document.getElementById('x').onclick=()=>{sheet.classList.remove('on');document.body.style.overflow=''};
+document.getElementById('x').onclick=()=>{sheet.classList.remove('on');document.body.style.overflow='';if(door&&!taken)door.classList.remove('open')};
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.getElementById('fx'),g=c.getContext('2d'),k=devicePixelRatio||1,w=c.width=innerWidth*k,h=c.height=innerHeight*k;
